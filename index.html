@@ -16,155 +16,66 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow-x: hidden;
         }
         .container {
-            max-width: 550px;
+            max-width: 500px;
+            width: 100%;
             background: rgba(255, 255, 255, 0.95);
-            padding: 30px;
+            padding: 25px;
             border-radius: 24px;
             box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
-            position: relative;
-            z-index: 10;
-            backdrop-filter: blur(5px);
             border: 2px solid rgba(255, 182, 193, 0.5);
+            box-sizing: border-box;
         }
-        h2 { color: #d11a5b; margin-bottom: 5px; font-size: 1.6rem; }
-        .hint { color: #888; font-size: 0.9rem; margin-bottom: 30px; }
+        h2 { color: #d11a5b; margin-bottom: 5px; font-size: 1.5rem; }
+        .hint { color: #ff3385; font-size: 1rem; font-weight: bold; margin-bottom: 20px; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-5px); } }
         
-        /* Cake & Candle Styles */
         .cake {
             position: relative;
-            width: 160px;
-            height: 110px;
+            width: 140px;
+            height: 100px;
             background: #ff99aa;
-            margin: 80px auto 40px auto;
+            margin: 60px auto 20px auto;
             border-radius: 15px 15px 0 0;
             box-shadow: inset 0 6px 0 #ff6688;
         }
         .candle {
             position: absolute;
             width: 12px;
-            height: 45px;
+            height: 40px;
             background: linear-gradient(to right, #fff, #eee);
-            top: -45px;
-            left: 74px;
+            top: -40px;
+            left: 64px;
             border-radius: 3px;
         }
         .flame {
             position: absolute;
-            width: 18px;
-            height: 24px;
+            width: 24px;
+            height: 32px;
             background: radial-gradient(circle, #ffcc00 40%, #ff3300 100%);
             border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            top: -24px;
-            left: -3px;
+            top: -32px;
+            left: -6px;
             animation: flicker 0.15s infinite alternate;
-            box-shadow: 0 0 15px #ffcc00;
+            box-shadow: 0 0 20px #ffcc00;
             cursor: pointer;
         }
-        @keyframes flicker {
-            0% { transform: scale(1) rotate(-1deg); }
-            100% { transform: scale(1.1) rotate(1deg); }
-        }
+        @keyframes flicker { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
 
-        /* Surprise Section (Hidden Initially) */
-        #surprise {
-            display: none;
-            opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-        }
+        #surprise { display: none; opacity: 0; transition: opacity 1s ease-in-out; }
+        .slideshow-container { max-width: 300px; position: relative; margin: 15px auto; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 4px solid #fff; }
+        .mySlides { display: none; }
+        .mySlides img { width: 100%; height: 340px; object-fit: cover; }
         
-        /* Premium Slideshow Styles */
-        .slideshow-container {
-            max-width: 340px;
-            position: relative;
-            margin: 20px auto;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            border: 6px solid #fff;
-        }
-        .mySlides {
-            display: none;
-        }
-        .mySlides img {
-            width: 100%;
-            height: 380px;
-            object-fit: cover;
-            vertical-align: middle;
-        }
-        .fade {
-            animation: fadeEffect 1.5s infinite alternate;
-        }
-        
-        /* Nicknames Badges */
-        .badges {
-            margin: 15px 0;
-        }
-        .badge {
-            display: inline-block;
-            background: linear-gradient(45deg, #ff3385, #ff66aa);
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin: 3px;
-            font-weight: bold;
-            box-shadow: 0 4px 8px rgba(255, 51, 133, 0.2);
-        }
+        .badges { margin: 10px 0; }
+        .badge { display: inline-block; background: linear-gradient(45deg, #ff3385, #ff66aa); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; margin: 3px; font-weight: bold; }
 
-        /* Wishes Text Box */
-        .wishes {
-            font-size: 1.05rem;
-            color: #4a4a4a;
-            line-height: 1.8;
-            text-align: justify;
-            text-justify: inter-word;
-            background: #fff5f7;
-            padding: 22px;
-            border-radius: 18px;
-            border-left: 6px solid #ff3385;
-            box-shadow: inset 0 0 10px rgba(255, 51, 133, 0.05);
-        }
+        .wishes { font-size: 1rem; color: #4a4a4a; line-height: 1.7; text-align: justify; background: #fff5f7; padding: 18px; border-radius: 15px; border-left: 6px solid #ff3385; }
         .wishes strong { color: #ff3385; }
-        .highlight-wishes {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px dashed #ffb6c1;
-            color: #d11a5b;
-            font-weight: 500;
-        }
-        
-        /* Mic Button Styles */
-        button {
-            background: linear-gradient(45deg, #ff3385, #ff66aa);
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            font-size: 1rem;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.3);
-            font-weight: bold;
-        }
-        button:hover { transform: translateY(-2px); box-shadow: 0 7px 20px rgba(255, 51, 133, 0.4); }
-
-        /* Hearts Falling Animation */
-        .heart {
-            position: absolute;
-            color: #ff3385;
-            font-size: 20px;
-            position: fixed;
-            top: -10%;
-            z-index: 1;
-            animation: fall linear infinite;
-        }
-        @keyframes fall {
-            0% { top: -10%; transform: translateX(0) rotate(0deg); }
-            100% { top: 100%; transform: translateX(100px) rotate(360deg); opacity: 0; }
-        }
+        .highlight-wishes { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #ffb6c1; color: #d11a5b; font-weight: 500; }
+        .heart { position: fixed; color: #ff3385; font-size: 20px; top: -10%; z-index: 100; animation: fall linear infinite; }
+        @keyframes fall { 0% { top: -10%; transform: translateX(0) rotate(0deg); } 100% { top: 100%; transform: translateX(100px) rotate(360deg); opacity: 0; } }
     </style>
 </head>
 <body>
@@ -173,22 +84,19 @@
     <!-- Cake Screen -->
     <div id="cake-section">
         <h2>မွေးနေ့ဖယောင်းတိုင်လေး မှုတ်လိုက်ပါဦး မမလေးရာ... 🎂</h2>
-        <p class="hint">အောက်ကခလုတ်ကိုနှိပ်၊ မိုက်ခရိုဖုန်းခွင့်ပြုချက်ပေးပြီး ဖုန်းအောက်ခြေကို လေပြင်းပြင်းမှုတ်ပေးပါ (သို့မဟုတ် ဖယောင်းတိုင်မီးကို နှိပ်ပါ)</p>
-        
+        <p class="hint">👇 အောက်က ဖယောင်းတိုင်မီးတောက်လေးကို နှိပ်လိုက်ပါ 👇</p>
         <div class="cake">
             <div class="candle">
-                <div class="flame" id="flame" onclick="blowCandle()"></div>
+                <div class="flame" id="flame" onclick="blowCandle()" mix-blend-mode="multiply"></div>
             </div>
         </div>
-        <br>
-        <button id="mic-btn" onclick="startMic()">🎙️ လေမှုတ်စနစ်ကို ဖွင့်ရန်နှိပ်ပါ</button>
     </div>
 
     <!-- Surprise Screen -->
     <div id="surprise">
-        <h1 style="color: #ff3385; font-size: 2.1rem; margin-bottom: 2px;">🎉 Happy Birthday, 🎉</h1>
-        <h2 style="color: #d11a5b; margin-top: 0; font-size: 1.8rem; letter-spacing: 1px;">Theint Yupar Htike</h2>
-        <p style="color: #777; font-size: 0.95rem; font-weight: bold; margin-top: 5px;">🎂 19.7.2004 🎂</p>
+        <h1 style="color: #ff3385; font-size: 2rem; margin-bottom: 2px;">🎉 Happy Birthday, 🎉</h1>
+        <h2 style="color: #d11a5b; margin-top: 0; font-size: 1.6rem;">Theint Yupar Htike</h2>
+        <p style="color: #777; font-size: 0.9rem; font-weight: bold; margin-top: 5px;">🎂 19.7.2004 🎂</p>
         
         <div class="badges">
             <span class="badge">✨ Baby</span>
@@ -196,23 +104,14 @@
             <span class="badge">🍯 My Honey</span>
         </div>
         
-        <!-- Automatic Slideshow Container -->
         <div class="slideshow-container">
-            <!-- ⚠️ အောက်က src="..." နေရာတွေမှာ သင့်ကောင်မလေးပုံ Direct Link တွေကို အစားထိုးပါ (ပုံထပ်တိုးချင်ရင် div အတန်းလိုက်ထပ်ပွားပါ) -->
-            <div class="mySlides">
-                <img src="https://unsplash.com" alt="⚠️ ပုံ Link နံပါတ် (၁) ထည့်ရန် ⚠️">
-            </div>https://ibb.co/svPJTc8M https://ibb.co/Lz506ShD https://ibb.co/cSkxVJp4 https://ibb.co/vxCT2xq4 https://ibb.co/FbTKbtHg https://ibb.co/bgL3t1ZG https://ibb.co/YHXHdP4 https://ibb.co/pHv3w1L https://ibb.co/mryxYfwC https://ibb.co/Kjc3qJfd https://ibb.co/TBr8xQxX https://ibb.co/gMxmfrQ3 https://ibb.co/DPRrS4gV https://ibb.co/0pK6N1Hx https://ibb.co/wZVRdYGc https://ibb.co/FLs7bwjP https://ibb.co/JWqM27Hy https://ibb.co/k2qPXZSp https://ibb.co/CK3kXJLd https://ibb.co/0j28KN93 https://ibb.co/5gtSjH5r https://ibb.co/YBsjT2Bx https://ibb.co/s9qjRpsp https://ibb.co/kVKyxXHw https://ibb.co/FbVzLK98 https://ibb.co/vCcNVg6d https://ibb.co/JWQw609Y https://ibb.co/sJwdGDWw https://ibb.co/v44gWDDm https://ibb.co/j9x8mZnK
-            <div class="mySlides">
-                <img src="https://unsplash.com" alt="⚠️ ပုံ Link နံပါတ် (၂) ထည့်ရန် ⚠️">
-            </div>https://ibb.co/svPJTc8M https://ibb.co/Lz506ShD https://ibb.co/cSkxVJp4 https://ibb.co/vxCT2xq4 https://ibb.co/FbTKbtHg https://ibb.co/bgL3t1ZG https://ibb.co/YHXHdP4 https://ibb.co/pHv3w1L https://ibb.co/mryxYfwC https://ibb.co/Kjc3qJfd https://ibb.co/TBr8xQxX https://ibb.co/gMxmfrQ3 https://ibb.co/DPRrS4gV https://ibb.co/0pK6N1Hx https://ibb.co/wZVRdYGc https://ibb.co/FLs7bwjP https://ibb.co/JWqM27Hy https://ibb.co/k2qPXZSp https://ibb.co/CK3kXJLd https://ibb.co/0j28KN93 https://ibb.co/5gtSjH5r https://ibb.co/YBsjT2Bx https://ibb.co/s9qjRpsp https://ibb.co/kVKyxXHw https://ibb.co/FbVzLK98 https://ibb.co/vCcNVg6d https://ibb.co/JWQw609Y https://ibb.co/sJwdGDWw https://ibb.co/v44gWDDm https://ibb.co/j9x8mZnK
-            <div class="mySlides">
-                <img src="https://unsplash.com" alt="⚠️ ပုံ Link နံပါတ် (၃) ထည့်ရန် ⚠️">
-            </div>https://ibb.co/svPJTc8M https://ibb.co/Lz506ShD https://ibb.co/cSkxVJp4 https://ibb.co/vxCT2xq4 https://ibb.co/FbTKbtHg https://ibb.co/bgL3t1ZG https://ibb.co/YHXHdP4 https://ibb.co/pHv3w1L https://ibb.co/mryxYfwC https://ibb.co/Kjc3qJfd https://ibb.co/TBr8xQxX https://ibb.co/gMxmfrQ3 https://ibb.co/DPRrS4gV https://ibb.co/0pK6N1Hx https://ibb.co/wZVRdYGc https://ibb.co/FLs7bwjP https://ibb.co/JWqM27Hy https://ibb.co/k2qPXZSp https://ibb.co/CK3kXJLd https://ibb.co/0j28KN93 https://ibb.co/5gtSjH5r https://ibb.co/YBsjT2Bx https://ibb.co/s9qjRpsp https://ibb.co/kVKyxXHw https://ibb.co/FbVzLK98 https://ibb.co/vCcNVg6d https://ibb.co/JWQw609Y https://ibb.co/sJwdGDWw https://ibb.co/v44gWDDm https://ibb.co/j9x8mZnK
+            <div class="mySlides"><img src="https://unsplash.com"></div>
+            <div class="mySlides"><img src="https://unsplash.com"></div>
+            <div class="mySlides"><img src="https://unsplash.com"></div>
         </div>
 
         <div class="wishes">
             မွေးနေ့မှာ အပျော်ရွှင်ဆုံးဖြစ်ပါစေ မိန်းကလေးရေ... 💖 ကိုယ် မင်းကို <strong>အရမ်းချစ်တယ်</strong> သိလား။ ကိုယ်တို့ အဝေးမှာရှိနေရတဲ့ အချိန်တွေမှာလည်း ကိုယ့်အတွက်တင်မကဘဲ မိန်းကလေး ကိုယ့်ကိုယ်ကိုယ်လည်း <strong>ကျန်းမာရေး ဂရုစိုက်ပေးဖို့</strong> အထူးပဲ တောင်းဆိုချင်ပါတယ်။ စိတ်ညစ်စရာရှိရင် ကိုယ့်ကိုအမြဲရင်ဖွင့်ပါနော်။ ဘဝရဲ့ ရှေ့ဆက်မယ့် လမ်းခရီးတစ်လျှောက်လုံးမှာ အမြဲတမ်း ပျော်ရွှင်အောင် ထားပါ့မယ်။
-            
             <div class="highlight-wishes">
                 "နောင်နှစ်ပေါင်းများစွာတိုင်အောင် အသက်ရှည်ကျန်းမာစွာနေပြီး ကို့လက်ကိုမြဲမြဲတွဲထားပေးပါဦး ချစ်မရှိတဲ့ဘဝမှာမနေနိုင်တော့မှာမလို့ ချစ်အတွက်ကြိုးစားပြီးချစ်အနားနေဖို့ကိုကြိုးစားနေပါတယ် ချစ်လုပ်သမျှအရာတိုင်းအောင်မြင်ပြီး ချစ်စရာကောင်းတဲ့အကြည့်လေးတွေ နူတ်ခမ်းပါးလေးတွေကိုအရမ်းလွမ်းနေရပါတယ်" 🥰✨
             </div>
@@ -220,53 +119,46 @@
     </div>
 </div>
 
-<!-- Background Audio Element -->
 <audio id="bg-music" loop>
     <source src="https://r2.dev" type="audio/mpeg">
 </audio>
 
 <script>
-    let candleBlown = false;
     let slideIndex = 0;
-
-    // လေမှုတ်သံ ဖမ်းယူမည့်စနစ်
-    function startMic() {
-        document.getElementById('mic-btn').innerText = "🎙️ လေမှုတ်လို့ ရပါပြီ...";
+    function blowCandle() {
+        document.getElementById('flame').style.display = 'none';
+        const music = document.getElementById('bg-music');
+        music.play().catch(e => console.log(e));
         
-        navigator.mediaDevices.getUserMedia({ audio: true })
-        .then(stream => {
-            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            const analyser = audioContext.createAnalyser();
-            const microphone = audioContext.createMediaStreamSource(stream);
-            const javascriptNode = audioContext.createScriptProcessor(2048, 1, 1);
+        setTimeout(function() {
+            document.getElementById('cake-section').style.display = 'none';
+            const surprise = document.getElementById('surprise');
+            surprise.style.display = 'block';
+            setTimeout(() => { surprise.style.opacity = '1'; }, 50);
+            showSlides();
+            setInterval(createHeart, 300);
+        }, 500);
+    }
 
-            analyser.smoothingTimeConstant = 0.8;
-            analyser.fftSize = 1024;
+    function showSlides() {
+        let slides = document.getElementsByClassName("mySlides");
+        for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+        slideIndex++;
+        if (slideIndex > slides.length) {slideIndex = 1}    
+        slides[slideIndex-1].style.display = "block";  
+        setTimeout(showSlides, 2500);
+    }
 
-            microphone.connect(analyser);
-            analyser.connect(javascriptNode);
-            javascriptNode.connect(audioContext.destination);
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+</script>
+</body>
+</html>
 
-            javascriptNode.onaudioprocess = function() {
-                if (candleBlown) return;
-                const array = new Uint8Array(analyser.frequencyBinCount);
-                analyser.getByteFrequencyData(array);
-                let values = 0;
-
-                const length = array.length;
-                for (let i = 0; i < length; i++) {
-                    values += array[i];
-                }
-
-                const average = values / length;
-                
-                // လေမှုတ်သံ အတိုင်းအတာ ကျယ်လာပါက မီးငြိမ်းမည်
-                if (average > 45) { 
-                    blowCandle();
-                    stream.getTracks().forEach(track => track.stop());
-                }
-            };
-        })
-        .catch(err => {
-
-    
